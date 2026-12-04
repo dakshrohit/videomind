@@ -1,13 +1,19 @@
 # VideoMind
 
-VideoMind is an experimental collection of vision-language model (VLM) demos for image and video understanding. It brings together model-specific Jupyter/Colab notebooks and two small Gradio apps, with examples covering visual question answering, OCR, and image captioning.
+VideoMind is an experimental collection of vision-language model (VLM) demos for image and video understanding. It brings together model-specific Jupyter/Colab notebooks and two small Gradio apps, with examples covering visual question answering, OCR, and image captioning. The repository focuses on running pretrained models for inference and experimentation; it does not provide a model-training pipeline.
 
 ## Features
 
 - Explore notebooks for Aya Vision, Florence-2, Gemma 3 Vision, MiMo-VL, Qwen2-VL, Qwen2.5-VL, olmOCR, RolmOCR, and Typhoon OCR.
 - Run video-understanding notebooks that sample frames from a video and pass them to a selected VLM with a text prompt.
 - Try the `Imgscope-OCR-2B-0527` and `Inkscope-Captions-2B-0526` Gradio apps for image questions, OCR/caption generation, and streaming text output.
-- Export app results with the input image to PDF or DOCX.
+- Convert generated text to plain text and export app results with the input image to PDF or DOCX.
+
+## Project layout
+
+- **Model folders** contain individual notebooks for trying a particular model or model size.
+- **Video-understanding notebooks** are included alongside the model demos; they extract a limited set of frames from a clip and query the model about those frames.
+- **`Imgscope-OCR-2B-0527/`** and **`Inkscope-Captions-2B-0526/`** each contain a Gradio app, a requirements file, and related notebooks.
 
 ## Tech stack
 
@@ -15,9 +21,9 @@ Python, Jupyter/Google Colab, PyTorch, Hugging Face Transformers, OpenCV, `qwen-
 
 ## Architecture
 
-The project is organized as independent, model-specific demos rather than one shared service:
+The project is organized as independent, model-specific demos rather than one shared service. Results and supported inputs can differ by model and notebook:
 
-1. **Notebook flow:** load a video, sample and prepare frames (OpenCV in many notebooks), format the prompt for that model's processor, then run inference and display its text response.
+1. **Notebook flow:** load a video, sample and prepare frames (OpenCV in many notebooks), format the prompt and frames for that model's processor, then run inference and display its text response.
 2. **Gradio app flow:** accept an image and question, prepare model inputs with Transformers and `qwen-vl-utils`, run generation on CUDA, stream the response, and optionally package the image and result as a PDF or DOCX.
 3. **Model loading:** each demo selects its own model and processor; model weights are downloaded from Hugging Face when needed. Notebook setup and supported models vary.
 
@@ -43,7 +49,7 @@ flowchart TD
 
 ## Getting started
 
-For either Gradio app, use its folder-specific dependencies and start the app:
+For either Gradio app, use its folder-specific dependencies and start the app from the repository root:
 
 ```bash
 cd Imgscope-OCR-2B-0527
@@ -62,6 +68,4 @@ For the other app, use `Inkscope-Captions-2B-0526` instead. The current apps loa
 - Improve frame sampling and add timestamped video summaries and question answering.
 - Add evaluation examples, clearer hardware guidance, and better support for CPU/local inference.
 
-## Attribution and licensing
 
-This repository is based on the [VLM-Video-Understanding project](https://github.com/PRITHIVSAKTHIUR/VLM-Video-Understanding). The original project and individual model assets may have separate licensing terms; retain and review applicable license and attribution files when using or redistributing code or models.
